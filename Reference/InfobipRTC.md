@@ -13,11 +13,6 @@
 - [`handleIncomingCall(payload: [AnyHashable: Any]) -> IncomingCall?`](#handle-incoming-call-with-dictionary)
 - [`joinConference(_ conferenceRequest: ConferenceRequest) throws -> Conference`](#join-conference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
 
-#### Calls API:
-
-- [`callApplication(_ callApplicationRequest: CallApplicationRequest, _ callOptions: CallOptions = CallOptions()) throws -> ApplicationCall`](#call-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [`getActiveApplicationCall() -> ApplicationCall?`](#get-active-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-
 <a name="enable-push-notification"></a>
 
 ## `enablePushNotification(_ token, pushCredentials, debug)`
@@ -499,59 +494,4 @@ Joins a conference call on Infobip's WebRTC platform.
 let token = obtainToken()
 let conferenceRequest = ConferenceRequest(token, "conference-demo", self)
 let conference = InfobipRTC.joinConference(conferenceRequest)
-```
-
-\
-\
-<a name="call-application"></a>
-
-## `callApplication(_ callApplicationRequest, _ callOptions)` <img src="https://img.shields.io/badge/-Calls-orange" />
-
-### Description
-
-Makes an outgoing application call through Infobip's Calls platform to your application.
-
-### Arguments
-
-- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information needed to make an application call.
-- `callOptions`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an outgoing call.
-
-### Returns
-
-- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
-
-### Example
-
-```swift
-let token = obtainToken()
-let applicationCallEventListener = createApplicationCallEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
-let callOptions = CallOptions(video: false)
-let applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions)
-```
-
-\
-\
-<a name="get-active-application-call"></a>
-
-## `getActiveApplicationCall()` <img src="https://img.shields.io/badge/-Calls-orange" />
-
-### Description
-
-Get currently active application call if exists.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`ApplicationCall?`](./ApplicationCall) - Instance of the currently active application call. `nil` if there is no active call.
-
-### Example
-
-```swift
-if let activeApplicationCall = InfobipRTC.getActiveApplicationCall() {
-    activeApplicationCall.mute(true)
-}
 ```
